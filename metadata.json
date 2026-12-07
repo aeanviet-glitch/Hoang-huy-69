@@ -1,0 +1,6 @@
+{
+  "name": "Passage Plan Route — ECDIS & Port-to-Port",
+  "description": "Ứng dụng lập hải trình hàng hải chuyên nghiệp hỗ trợ hơn 3.400 cảng biển toàn cầu, hải đồ offline MTBFILES & CM93v2 tới 5GB+ và tối ưu Port-to-Port.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
