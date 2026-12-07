@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -30,6 +29,22 @@ jobs:
 
       - run: npm install --legacy-peer-deps --no-audit --no-fund
       - run: npm run build
+
+      - name: Ensure Android Gradle files exist
+        run: |
+          if [ ! -f android/app/build.gradle ]; then
+            if [ -d android ]; then
+              mv android android_bak
+              npx cap add android
+              if [ -d android_bak/app/src ]; then
+                cp -rf android_bak/app/src/* android/app/src/
+              fi
+              rm -rf android_bak
+            else
+              npx cap add android
+            fi
+          fi
+
       - run: npx cap sync android
 
       - run: |
@@ -42,7 +57,10 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk PassagePlanRoute.apk
+      - run: |
+          APK_PATH=$(find android/app/build/outputs/apk -name "*.apk" | head -n 1)
+          test -n "$APK_PATH"
+          cp "$APK_PATH" PassagePlanRoute.apk
 
       - uses: actions/upload-artifact@v4
         with:
